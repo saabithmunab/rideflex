@@ -6,6 +6,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Cars from "./pages/Cars";
 import MyBookings from "./pages/MyBookings";
+import Footer from "./components/Footer";
 
 
 function App() {
@@ -26,6 +27,7 @@ function App() {
         <Route path='/my-bookings' element={<MyBookings />}></Route>
 
      </Routes>
+     <Footer />
     </>
   )
 }

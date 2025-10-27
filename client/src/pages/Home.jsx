@@ -5,6 +5,7 @@ import FeaturedSection from '../components/FeaturedSection'
 import Testimonial from '../components/Testimonial'
 
 
+
 const Home = () => {
   console.log(useLocation().pathname)
   console.log("home")
@@ -15,6 +16,7 @@ const Home = () => {
       <Hero />
       <FeaturedSection />
       <Testimonial />
+      
       
     </div>
   )
