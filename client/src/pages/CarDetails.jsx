@@ -5,6 +5,7 @@ import Loader from '../components/Loader';
 import { assets } from '../assets/assets';
 
 
+
 function CarDetails() {
   const {id} = useParams();
   const navigate = useNavigate();
