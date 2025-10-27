@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Cars from "./pages/Cars";
 import MyBookings from "./pages/MyBookings";
 import Footer from "./components/Footer";
+import Login from "./components/Login";
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
 
   return (
     <>
+     {ShowLogin && <Login setShowLogin={setShowLogin} />}
      {!isOwnerPath && <Navbar setShowLogin={setShowLogin}/>}
      <Routes>
         <Route path='/' element={<Home />}></Route>
