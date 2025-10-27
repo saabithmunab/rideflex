@@ -53,7 +53,9 @@ function Footer() {
                 <p>© {new Date().getFullYear()} Brand. All rights reserved.</p>
                 <ul className='flex items-center gap-4'>
                     <li><a href="#">Privacy</a></li>
+                    <li>|</li>
                     <li><a href="#">Terms</a></li>
+                    <li>|</li>
                     <li><a href="#">Sitemap</a></li>
                 </ul>
         </div>
