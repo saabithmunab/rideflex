@@ -1,5 +1,5 @@
 import express from "express";
-import { changeRoleToOwner, addCar, deleteCar } from "../controllers/ownerController.js";
+import { changeRoleToOwner, addCar, deleteCar, getOwnerCars, toggleCarAvailability } from "../controllers/ownerController.js";
 import { protect } from "../middleware/auth.js";
 import upload from "../middleware/multer.js";
 
@@ -11,7 +11,7 @@ ownerRouter.post("/change-role", protect, changeRoleToOwner);
 ownerRouter.post("/add-car", upload.single("image"), protect, addCar)
 ownerRouter.get("/cars", protect, getOwnerCars)
 ownerRouter.post("/toggle-car", protect, toggleCarAvailability)
-ownerRoutes.post("/delete-car", protect, deleteCar)
+ownerRouter.post("/delete-car", protect, deleteCar)
 
 
 export default ownerRouter;
