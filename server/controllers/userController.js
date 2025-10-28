@@ -6,7 +6,7 @@ import Jwt from "jsonwebtoken"
 //Generata jwt token
 const generateToken = (userId) => {
   const payload = userId;
-  return Jwt.sign(payload. process.env.JWT_SECRET_KEY)
+  return Jwt.sign(payload, process.env.JWT_SECRET_KEY)
 }
 
 export const registerUser = async (req, res)=>{
@@ -38,7 +38,7 @@ export const registerUser = async (req, res)=>{
 
   }catch (error) {
     console.log(error.message)
-    res.json({success:false, message: "error.message"})
+    res.json({success:false, message: error.message})
   }
 }
 
@@ -61,3 +61,16 @@ export const loginUser = async (req, res)=>{
         res.json({success: false, message: error.message})
     }
 }
+
+
+// Get User data using Token (JWT)
+export const getUserData = async (req, res) =>{
+    try {
+        const {user} = req;
+        res.json({success: true, user})
+    } catch (error) {
+        console.log(error.message);
+        res.json({success: false, message: error.message})
+    }
+}
+
