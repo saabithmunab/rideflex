@@ -9,12 +9,17 @@ import MyBookings from "./pages/MyBookings";
 import Footer from "./components/Footer";
 import Login from "./components/Login";
 import Dashboard from "./pages/owner/Dashboard";
+import Layout from "./pages/owner/Layout";
+import AddCar from "./pages/owner/AddCar";
+import ManageBookings from "./pages/owner/ManageBookings";
+import ManageCars from "./pages/owner/ManageCars";
 
 
 function App() {
 
   const [ShowLogin, setShowLogin] = useState(false);
-  const isOwnerPath = useLocation().pathname.startsWith('/cars')
+  const isOwnerPath = useLocation().pathname.startsWith('/owner')
+  
   console.log(useLocation().pathname)
   console.log("app")
   
