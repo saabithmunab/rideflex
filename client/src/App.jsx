@@ -8,6 +8,7 @@ import Cars from "./pages/Cars";
 import MyBookings from "./pages/MyBookings";
 import Footer from "./components/Footer";
 import Login from "./components/Login";
+import Dashboard from "./pages/owner/Dashboard";
 
 
 function App() {
@@ -27,6 +28,12 @@ function App() {
         <Route path='/car-details/:id' element={<CarDetails />}></Route>
         <Route path='/cars' element={<Cars />}></Route>
         <Route path='/my-bookings' element={<MyBookings />}></Route>
+        <Route path="/owner" element={<Layout />}>
+          <Route  index element = {<Dashboard />} />
+          <Route path="add-car" element={<AddCar />}/>
+          <Route path="manage-cars" element={<ManageCars />}/>
+          <Route path="manage-bookings" element={<ManageBookings />}/>
+        </Route>
 
      </Routes>
      <Footer />
