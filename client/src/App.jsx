@@ -34,7 +34,7 @@ function App() {
         <Route path='/cars' element={<Cars />}></Route>
         <Route path='/my-bookings' element={<MyBookings />}></Route>
         <Route path="/owner" element={<Layout />}>
-          <Route  index element = {<Dashboard />} />
+          <Route index element = {<Dashboard />} />
           <Route path="add-car" element={<AddCar />}/>
           <Route path="manage-cars" element={<ManageCars />}/>
           <Route path="manage-bookings" element={<ManageBookings />}/>
