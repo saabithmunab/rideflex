@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom'
 const FeaturedSection = () => {
 
     const navigate = useNavigate()
+    console.log("featured")
    
 
   return (

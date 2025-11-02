@@ -13,11 +13,13 @@ import Layout from "./pages/owner/Layout";
 import AddCar from "./pages/owner/AddCar";
 import ManageBookings from "./pages/owner/ManageBookings";
 import ManageCars from "./pages/owner/ManageCars";
+import { Toaster } from 'react-hot-toast'
+import { useAppContext } from "./context/AppContext";
 
 
 function App() {
 
-  const [ShowLogin, setShowLogin] = useState(false);
+  const {ShowLogin} = useAppContext()
   const isOwnerPath = useLocation().pathname.startsWith('/owner')
   
   console.log(useLocation().pathname)
@@ -26,8 +28,9 @@ function App() {
 
   return (
     <>
-     {ShowLogin && <Login setShowLogin={setShowLogin} />}
-     {!isOwnerPath && <Navbar setShowLogin={setShowLogin}/>}
+     <Toaster />
+     {ShowLogin && <Login />}
+     {!isOwnerPath && <Navbar />}
      <Routes>
         <Route path='/' element={<Home />}></Route>
         <Route path='/car-details/:id' element={<CarDetails />}></Route>

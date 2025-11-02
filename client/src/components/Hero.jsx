@@ -5,6 +5,7 @@ import { assets, cityList } from '../assets/assets'
 const Hero = () => {
 
     const [pickupLocation, setPickupLocation] = useState('')
+    console.log("home hero")
 
   
 

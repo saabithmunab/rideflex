@@ -8,8 +8,8 @@ import Newsletter from '../components/Newsletter'
 
 
 const Home = () => {
-  console.log(useLocation().pathname)
-  console.log("home")
+  
+  console.log("home rendering")
   
 
   return (
