@@ -2,12 +2,16 @@ import React from 'react'
 import { assets } from '../../assets/assets'
 import { useState } from 'react'
 import Title from '../../components/owner/Title'
-import {dummyDashboardData} from '../../assets/assets'
 import { useEffect } from 'react'
+import { useAppContext } from '../../context/AppContext'
+import toast from 'react-hot-toast'
 
 function Dashboard() {
 
-  const currency = import.meta.env.VITE_CURRENCY
+   const {axios, isOwner, currency} = useAppContext()
+   console.log("dashboard")
+
+  
 
   const [data, setData] = useState({
     totalCars: 0,
@@ -18,9 +22,31 @@ function Dashboard() {
     monthlyRevenue: 0,
   })
 
+  const fetchDashboardData = async () =>{
+
+    try{
+      const {data} = await axios.get("/api/owner/dashboard")
+    if(data.success) {
+      setData(data.dashboardData)
+      console.log("dasboard data", data.dashboardData)
+    }else {
+      toast.error(data.message)
+      console.log(data.message)
+    }
+    }catch (error)
+    {
+      toast.error(error.message)
+    }
+   
+    
+  }
+
   useEffect (() =>{
-    setData(dummyDashboardData);
-  },[])
+    if(isOwner) {
+      console.log(isOwner)
+      fetchDashboardData()
+    }
+  },[isOwner])
 
   const dashboardCards = [
     {title: "Total Cars", value: data.totalCars, icon: assets.carIconColored},

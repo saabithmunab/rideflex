@@ -2,6 +2,7 @@ import imagekit from "../configs/imagekit.js";
 import Car from "../models/Car.js";
 import fs from "fs";
 import User from "../models/User.js";
+import Booking from "../models/Booking.js";
 
 export const changeRoleToOwner = async (req, res) =>{
   try {

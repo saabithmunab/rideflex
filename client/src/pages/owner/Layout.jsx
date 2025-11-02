@@ -3,8 +3,18 @@ import NavbarOwner from '../../components/owner/NavbarOwner'
 import Sidebar from '../../components/owner/SideBAR.JSX'
 import { Outlet } from 'react-router-dom'
 import Dashboard from './Dashboard'
+import { useAppContext } from '../../context/AppContext'
+import { useEffect } from 'react'
 
 const Layout = () => {
+
+  const {isOwner, navigate} = useAppContext()
+
+  useEffect(()=>{
+    if(!isOwner){
+      navigate('/')
+    }
+  },[isOwner])
   return (
     <div className='flex flex-col'>
       <NavbarOwner />
