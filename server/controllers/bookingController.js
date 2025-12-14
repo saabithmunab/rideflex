@@ -13,11 +13,14 @@ const checkAvailability = async (car, pickupDate, returnDate)=>{
 
 // API to Check Availability of Cars for the given Date and location
 export const checkAvailabilityOfCar = async (req, res)=>{
+    
     try {
         const {location, pickupDate, returnDate} = req.body
 
         // fetch all available cars for the given location
         const cars = await Car.find({location, isAvaliable: true})
+        console.log("cars backend", cars);
+        
 
         // check car availability for the given date range using promise
         const availableCarsPromises = cars.map(async (car)=>{

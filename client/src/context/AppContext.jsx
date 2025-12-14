@@ -47,6 +47,7 @@ export const AppProvider = ({ children }) => {
   const fetchCars = async() => {
     try {
       const {data} = await axios.get('/api/user/cars')
+      console.log("data car" , data )
       data.success ? setCars(data.cars) : toast.error(data.message)
       
     } catch (error) {
