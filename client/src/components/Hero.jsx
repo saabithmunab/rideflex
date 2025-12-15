@@ -51,7 +51,12 @@ const Hero = () => {
             </button>
       </form>
 
-      <img src={assets.main_car} alt="car" className='max-h-74'/>
+      <img src={assets.main_car} alt="car" className='max-h-100'/>
+          
+
+      
+
+
     </div>
   )
 }

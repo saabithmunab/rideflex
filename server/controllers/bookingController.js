@@ -1,5 +1,9 @@
 import Booking from "../models/Booking.js"
 import Car from "../models/Car.js";
+import dotenv from "dotenv";
+import { htmlForEmail, sendMail } from "../configs/sendMail.js";
+dotenv.config();
+
 
 // Function to Check Availability of Car for a given Date
 const checkAvailability = async (car, pickupDate, returnDate)=>{
@@ -103,7 +107,7 @@ export const changeBookingStatus = async (req, res)=>{
         const {_id} = req.user;
         const {bookingId, status} = req.body
 
-        const booking = await Booking.findById(bookingId)
+        const booking = await Booking.findById(bookingId).populate("car").populate("user");
 
         if(booking.owner.toString() !== _id.toString()){
             return res.json({ success: false, message: "Unauthorized"})
@@ -112,7 +116,21 @@ export const changeBookingStatus = async (req, res)=>{
         booking.status = status;
         await booking.save();
 
+        const mailOptions = {
+            from:{
+                name:'DriveHub',
+                address: process.env.USER
+            },
+
+            to: booking.user.email,
+            subject: status === "confirmed" ? `You're all set! Booking Confirmed`: "Update regarding your booking cancellation",
+            text:`Update on your reservation for ${booking.car.brand}`,
+            html:htmlForEmail(status,booking)
+            }
+        
+        await sendMail(mailOptions)
         res.json({ success: true, message: "Status Updated"})
+        
     } catch (error) {
         console.log(error.message);
         res.json({success: false, message: error.message})
