@@ -1,0 +1,21 @@
+# Terraform downloaded modules
+**/.terraform/*
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+
+# Terraform plan
+*.tfplan
+tfplan
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+
+.terraform
+.terraform.local.hcl
